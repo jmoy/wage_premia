@@ -1,0 +1,335 @@
+\documentclass[12pt,a4paper]{article}
+\newif\ifwber
+\wberfalse
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{newtxtext}
+\usepackage{microtype}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\ifwber
+  \doublespacing
+\else
+  \setstretch{1.15}
+\fi
+\usepackage{parskip}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{3}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+\usepackage{amsmath,newtxmath}
+\usepackage{booktabs,array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\tabcolsep}{4.5pt}
+
+\usepackage{xcolor}
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for #1}\fi}
+\input{numbers}
+\usepackage[hyphens]{url}
+\usepackage{natbib}
+\usepackage{hyperref}
+\definecolor{linkink}{HTML}{185568}
+\ifwber
+  \hypersetup{hidelinks}
+\else
+  \hypersetup{colorlinks=true,allcolors=linkink}
+\fi
+\urlstyle{same}
+\bibliographystyle{chicago}
+\newcommand{\papertitle}{Job-type premia, worker heterogeneity and income inequality: panel evidence on Indian men}
+\hypersetup{
+  pdftitle={\papertitle},
+  pdfauthor={Jyotirmoy Bhattacharya},
+}
+\newcommand{\exnote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize\emph{Notes:} #1\end{minipage}}
+\title{\Large\bfseries\papertitle}
+\author{Jyotirmoy Bhattacharya\thanks{Dr.\ B.\ R. Ambedkar University Delhi, New Delhi, India. Email: \texttt{jyotirmoy@jyotirmoy.net}}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  We study the earnings hierarchy of urban Indian men by estimating an additively separable fixed-effects model which decomposes earnings into separate worker and job-type components on the lines of Abowd--Kramarz--Margolis. Using panel data from five waves of the Consumer Pyramids Household Survey (\val{tuple.interview.period}; \val{tuple.main.reports} observations, \val{tuple.main.workers} urban men, \val{tuple.main.cells} job types), we find that the worker effect contributes \val{tuple.stat.W.pct} per cent, the job-type effect contributes \val{tuple.stat.D.pct} per cent and twice the covariance between them accounts for \val{tuple.stat.sorting.pct} per cent of the variance of log real monthly earnings. Within-worker job premia largely preserve the cross-sectional ranking of job types, but exhibit substantially less dispersion. Our results give credence to the view that sees segmentation in the Indian urban labour market operating much more through differential access to human and social capital than through institutional barriers to movement that protect rents in privileged jobs.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} earnings inequality; labour market segmentation; job premia; assortative matching; informal employment; urban India
+
+\smallskip
+\noindent\textbf{JEL classification:} J31; J24; J46; J62; O15; O17
+
+\newpage
+
+\section{Introduction}
+
+The distribution of earnings of urban Indian men has a significant spread. In interviews from September 2025 to August 2026, the third quartile of real monthly earnings in our sample was \val{tuple.motive.all.p75p25} times the first quartile. This difference is not entirely due to differences in the measurable characteristics of workers or differences between labour markets. Even if we take one local market, Delhi, one narrow age group, 40--44 years, and one narrow education group, graduates, the ratio is still \val{tuple.motive.stratum.p75p25}. What drives this difference even among observationally similar workers?
+
+One possibility is that there exists unobservable heterogeneity among observationally similar workers and variation in earnings among them is due to this heterogeneity producing differences in their marginal productivity which would exist even under perfectly efficient markets \citep{roy_1951}. Or it could be that the variations in wages are compensating differentials for variation in non-monetary amenities or hardships in different jobs \citep{rosen_1986}.
+
+The other possibility is that labour markets are not efficient and there exist frictions which prevent wages of identical workers from being equalised. These frictions might include employers' monopsony power, which can drive a wedge between wages and marginal productivity \citep{manning_2011,card_cardoso_heining_kline_2018}, differences in access to job referrals among workers with the same productivity \citep{montgomery_1991} or incentive problems that cause firms to ration employment \citep{shapiro_stiglitz_1984}. Related evidence concerns inter-industry wage differences \citep{krueger_summers_1988} and barriers to entry into higher-paying jobs \citep{dickens_lang_1985}.
+
+This indeed is the viewpoint of the dualistic or segmented labour market theories which see high-paying jobs in the modern formal sector as being rationed and the expansion of this sector and the removal of barriers to mobility as essential steps for raising the earnings of the majority of workers.
+
+The relative importance of these two viewpoints has important implications for policy. If labour markets are efficient, then interventions aimed at reducing inequality must primarily be directed towards raising the productivity of low-productivity workers. On the other hand, if the labour market departs significantly from the efficient competitive benchmark, then interventions that target labour market institutions must receive a higher priority.
+
+Distinguishing between the two explanations ideally requires us to know both the productivity a worker would have in each possible job and the wages they would be offered for it. However, this information is usually not available. All we usually observe are the earnings that a given worker has in the job that they currently hold. Information about their productivity in their current job, let alone information about their productivity and earnings in other jobs, is not observable.
+
+This is the sort of missing information about counterfactuals made familiar to us from the study of causal inference. Observational studies must make additional assumptions in order to learn about counterfactuals from what is observed. In this paper we follow the paradigm established by the pioneering work of \citet{abowd_kramarz_margolis_1999} (henceforth AKM) that decomposes worker $i$'s earnings in job $j$ additively as
+\[w_{ij} = a_i + \phi_j + \epsilon\]
+where $a_i$ is a worker fixed effect, $\phi_j$ is a job fixed effect and $\epsilon$ is a residual.
+
+The worker fixed effect captures factors specific to a worker. These include their productivity and other factors that affect their earnings across different jobs. This could include, for example, access to influential social networks or the fact that they live in a high-wage labour market. The job effect captures premia attached to different jobs, which may arise due to monopoly power, monopsony power or efficiency wages. The key assumption is that this premium is earned by every worker who holds the job. Under the additive functional form and additional assumptions that we discuss later in this paper, the two fixed effects can be estimated from panel data in which workers can be observed holding different jobs at different times. In this paper we make use of data from the Indian Consumer Pyramids Household Survey (CPHS) for this purpose.
+
+In the original AKM paper and the research that followed it (see \citet{kline_2024} for a recent survey), the jobs correspond to different employers, so that the $\phi_j$ term captures an employer-specific premium or penalty. The CPHS does not carry employer identifiers, so we adapt the AKM framework for our purposes by attaching the premium term not to employers but to job types defined by the type of contract, occupation and industry.
+
+This use of job types rather than employer identifiers brings us close to the early longitudinal studies of inter-industry wage differences by \citet{murphy_topel_1987} and \citet{krueger_summers_1988} which preceded the AKM literature. However, our study can take advantage of the improvements in the understanding of identification in these models as well as diagnostic tests developed in the later AKM literature, such as those of \citet{card_heining_kline_2013} and \citet{card_cardoso_kline_2016}.
+
+The primary contribution of this paper is our decomposition of the dispersion in earnings into separate components attributed to variations arising from worker heterogeneity, variations arising from job premia and the covariance between the two. Our estimates show that worker effects account for \val{tuple.stat.W.pct} per cent of log real monthly earnings variance, direct job-type premia for \val{tuple.stat.D.pct} per cent, and worker--job sorting—twice their covariance—for \val{tuple.stat.sorting.pct} per cent (correlation \val{tuple.stat.cor_WD}). Sorting thus contributes more than twice as much to overall inequality as direct job premia, and \val{tuple.between.frac.sort.pct0} per cent of this sorting covariance occurs \emph{between} demographic and state cells defined by schooling, caste, age, and state, whereas \val{tuple.within.frac.D.pct0} per cent of job-premium variance survives within those cells.
+
+Groups with higher average earning capacity, such as graduates, also have a larger proportion of workers in job types that command a higher premium. After subtracting cell means, the correlation between worker effects and job premia falls to \val{tuple.within.cor_WD}. Worker effects account for \val{tuple.within.W.pct} per cent of the remaining variance of log earnings and job premia for \val{tuple.within.D.pct} per cent.
+
+Whether in the original employer-premium version or in our modified job-type-premium version, the additive separability imposed by the AKM model is a strong functional form restriction. It implies that the worker's long-term earning capacity $a_i$ is the same across jobs and that the job premium $\phi_j$ is the same for all workers. This rules out differences in comparative advantage among workers. It is therefore unlikely to be literally true. Our second contribution is to demonstrate that the model nevertheless provides a good approximation to changes in workers' earnings as they change jobs and to identify the circumstances---entry into and exit from regular employment---in which departures from the assumptions of the model are most prominent.
+
+Our third contribution is the study of the distribution of the worker fixed effect. We find that only \val{tuple.stat.worker.r2.pct0} per cent of the variation in the worker effect can be explained by education, caste, state and a cubic in birth year, thus pointing to substantial unobserved heterogeneity among workers.
+
+Our work builds on the literature on income hierarchy in India. \citet{papola_1980} describes higher wages and restricted entry in the formal sector. In Bombay, \citet{deshpande_1988} documents high negotiated wages in large firms alongside the use of casual labour. \citet{breman_1976} and \citet{mukhopadhyay_1989} argue that the formal--informal distinction misses the many ways in which social networks restrict access to particular jobs. Cross-sectional earnings differences alone cannot tell us how much of the gap reflects worker productivity and how much reflects restricted access.
+
+Using two rounds of the India Human Development Survey (IHDS) seven years apart, \citet{raj_schotte_sen_2020} find that few workers move up from the lower tier of informal work. In their subsequent analysis of the same panel, \citet[Figure~4.4]{natarajan_schotte_sen_2023} show that earnings grew more for workers who moved to the upper informal tier or into formal work than for those who stayed in the lower tier. Of these two groups of movers, those entering formal work gained more. This raises the question of how much of the earnings gain is associated with the new job and how much reflects changes in the worker's earning capacity.
+
+In the study closest to ours, \citet{neog_sahoo_2020} use the same two rounds of the IHDS to estimate differences in real hourly earnings across four employment types (employers, regular employees, own-account workers and casual workers). They find significant differences after including worker fixed effects and separate controls for occupation and industry. Our work departs from theirs in three important respects. First, we estimate a separate premium for each combination of employment arrangement, occupation and industry, giving us a more fine-grained view of the labour market. Second, the shorter time span of our sample gives us greater confidence in the assumption of the time-constancy of worker and job effects. Third, with five waves as opposed to their two-wave panel, in many cases we are able to observe more than one job transition per worker, improving our estimates. The larger number of observations also allows us to examine earnings before and after a move for a worker, which we use to evaluate the assumptions of the model.
+
+Our study of India contributes to a growing literature that uses panel data and worker fixed effects to study earnings gaps in developing countries \citep{bargain_kwenda_2011,botelho_ponczek_2011,falco_etal_2011,nguyen_nordman_roubaud_2013,nordman_rakotomanana_roubaud_2016,hamory_kleemans_li_miguel_2021,engbom_gonzaga_moser_olivieri_2022}.
+
+The paper is organised as follows. Section~\ref{sec-data} describes the sample and explains how we measure earnings and define job types. Section~\ref{sec-model} sets out the model and shows how job changes identify differences in premia. Section~\ref{sec-estimates} decomposes earnings inequality, examines job premia and worker effects, and compares movers' earnings changes with the model's predictions. Section~\ref{sec-robustness} checks the robustness of the estimates. Section~\ref{sec-conclusion} discusses the implications for labour market segmentation in India.
+
+\section{Data}\label{sec-data}
+
+The Consumer Pyramids Household Survey (CPHS), run by the Centre for Monitoring Indian Economy, is a broad longitudinal household survey that provides data on employment and individual- and household-level income among other variables. It has a perpetual panel that is periodically refreshed to make up for attrition. It re-interviews households every four months, each interview cycle being called a ``wave''. Employment status is recorded as of the day of the interview. Monthly income is recorded for each of the four preceding months.
+
+We make use of data for \val{tuple.waves} waves from January--April 2025 up to May--August 2026. Keeping the window short limits the effects of changes in the labour market over time. Starting enough distance away from the end of COVID also mitigates the effect of the COVID shock on our estimates. Further, over time the CPHS survey has seen secular change in reporting parameters such as the frequency of employment changes, and picking a small period allows us to avoid contaminating our estimates with these reporting changes.
+
+We have restricted our study to urban men for a number of reasons. The most important reason for choosing the urban labour market was that this is the setting in which the long-standing debates in labour economics on the relation between formal and informal sectors and the existence of segmentation in developing economies' labour markets have taken place. Rural labour markets have institutional features such as seasonality and self-production which demand a separate treatment. For women too, there is an extensive literature now on the low labour force participation of women in India which also finds that there is a large fraction of women who participate in employment intermittently. This too demands a separate treatment which we felt would be outside the scope of this paper.
+
+\subsection{Sample construction, weights, and earnings measurement}
+
+Men enter the sample in the first wave of our study period in which their reported age is between 18 and 65, both inclusive. We add the time elapsed since entry to their age at entry and follow them while their age is below 66. Our sample consists of \val{tuple.main.reports} observations on \val{tuple.main.workers} men across \val{tuple.towns} towns.
+
+The CPHS does not provide longitudinal weights. We weight observations by CMIE-supplied country-level wave weights for members aged 15 and above, adjusted by the CMIE-supplied non-response factor. We rescale weights so that urban men aged 18--65 have equal total weight in each wave. Estimation of changes uses the weights at the first observation of the comparison.
+
+Income is taken to be monthly wage income of the worker. This is calculated by deflating the monthly income figures for the wave by the official urban consumer price index of the corresponding state with 2024 as the base year and then averaging them. CPHS reports business profit only at the household level. Where there is only one self-employed adult and that member has no wage income, we take the entire profit to be that member's earnings. We exclude self-employed observations with positive household business profit if more than one adult in the household is self-employed or if the worker also reports positive wages. We exclude income from self-production throughout.
+
+We construct the job type of each employed worker by concatenating three columns of the CPHS survey, viz.
+\begin{enumerate}
+\item \textit{Employment Arrangement} is the type of contract the worker holds. It takes on the values `Salaried -- Permanent', `Salaried -- Temporary', `Daily Wage worker/Casual labour' or `Self-employed', which we refer to in this paper as regular salaried, temporary salaried, casual wage and self-employed status. The `Permanent' label is a misnomer if taken literally since workers in this status leave employment quite frequently. In this context the word `permanent' reflects local labour market usage for more secure wage contracts with indefinite tenure and usually greater social security benefits. The CPHS distinguishes work on and off digital platforms for temporary salaried workers and the self-employed. We combine the two variants of each status.
+\item \textit{Nature of occupation} places the work in about twenty broad groups, such as `Wage Labourer', `Industrial Workers', `Support Staff', `White Collar Clerical Employees', `Self Employed Entrepreneur', `Businessman' or `Small Trader/Hawker/Businessman without Fixed Premises'.
+\item \textit{Industry of occupation} is one of about forty industries, such as `Retail Trade', `Real Estate \& Construction', `Textile Industries', `Financial Services', `Education' or `IT \& ITES'.
+\end{enumerate}
+
+Concatenating these columns gives the job descriptors to which we ascribe earnings premia. Since our estimation strategy depends on movement between job types, we retain only job types held by at least \val{tuple.graph.vertexworkers} workers who were also observed holding another job type. This leaves us with \val{tuple.main.cells} job types. Table~\ref{tbl-top-jobs} gives the top job types in the sample.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.0pt}
+\caption{The ten job types with the most observations}\label{tbl-top-jobs}
+\input{tables/tuple_top_jobs}
+\exnote{Unweighted shares of the \val{tuple.main.reports} observations and of the \val{tuple.main.workers} men of the estimation sample. A man is counted in every job type in which he is observed at least once, so the shares of men do not add up.}
+\end{table}
+
+Several comparisons in the paper use a coarser division of job types into seven broad categories obtained by dividing both regular and temporary salaried work into white-collar and other jobs and separating businesspeople and professionals from other self-employed workers. Table~\ref{tbl-categories} compares these broad categories in terms of earnings and composition of workers.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{The seven broad categories in the estimation sample}\label{tbl-categories}
+\input{tables/tuple_categories}
+\exnote{Survey-weighted statistics across estimation-sample observations. Monthly earnings are in 2024 rupees (state urban CPI); ratio to casual divides each category mean by the casual mean. Graduates and SC/ST use each worker's modal reported education and caste.}
+\end{table}
+
+\section{Empirical framework}\label{sec-model}
+
+\subsection{The model}
+
+We model earnings as follows:
+\begin{equation}\label{eq-model}
+y_{it}=\alpha_{i}+\psi_{j(it)}+\lambda_{t}+\beta_2(a_{it}-40)^2+\beta_3(a_{it}-40)^3+\varepsilon_{it}.
+\end{equation}
+
+Here $y_{it}$ denotes log real monthly earnings of worker $i$ in wave $t$, $\alpha_{i}$ is a time-invariant worker fixed effect, $\psi_{j(it)}$ is the pay premium of job type $j(it)$, $\lambda_{t}$ is a per-wave time effect, and $a_{it}$ is worker age. Because linear age is strictly collinear with birth cohort (absorbed in $\alpha_{i}$) and calendar time ($\lambda_{t}$), we omit the linear term and normalise the cubic age profile to be flat at age 40 \citep{card_cardoso_heining_kline_2018}. The job-type premia are measured relative to the largest own-account category, retail self-employment, for which $\psi$ is set equal to $0$. Wave effects are measured relative to the first sample wave, January--April 2025, for which $\lambda$ is set equal to $0$.
+
+As discussed in the introduction, the worker effect $\alpha_{i}$ captures the long-term earning capacity attached to the worker $i$ in every job. It may reflect the productivity of the worker, whether due to intrinsic qualities or due to accumulated human capital. It may also capture the effect of traits such as caste, or access to social networks that fetches a premium in the labour market in all jobs. Further, we do not follow workers who migrate. So any factors which increase earnings in a particular place relative to earnings in the same job in other places also get attributed to the workers of that place.
+
+The job-type effect $\psi_{j}$ captures a proportional pay premium (or discount) earned by all workers while holding job type $j$. Under a competitive benchmark with unidimensional worker productivities, $\psi_{j}$ would be $0$ across all jobs except for compensating differentials for non-wage amenities \citep{card_cardoso_heining_kline_2018}, since any movement of workers towards high-premium jobs would tend to erase the premia. If our model is valid, premia that cannot be explained by compensating differentials point to departures from this competitive benchmark. This may be due to administratively set wages in the public sector, monopsony power of firms, monopoly power of workers, efficiency wages, search and matching frictions, or restrictions on firm or sector growth coming from other imperfections as can be found in the literature on segmented markets.
+
+\subsection{Identification and unbiasedness}
+If workers did not change jobs, the model would not be identified since adding a constant to a job premium and subtracting the same constant from all workers who held that job would not change any of the fitted values. Therefore, identification in the AKM model depends crucially on our being able to observe the same worker in different jobs. Viewing job types as vertices in a graph and each worker who switches between two given job types as an edge linking them, any two job types within a connected component are compared either through direct movers between them or through chains of indirect movers sharing intermediate jobs. As \citet{kline_2024} shows, the comparison resembles a difference-in-differences design with multiple treatments. The key question is whether, in the absence of a move, movers and stayers in the same job type would have experienced the same average earnings growth after accounting for age and common wave effects.
+
+The shape of this connecting graph is therefore an essential ingredient in what drives the estimates of our model. All our selected job types form a single connected component, i.e. every job type is connected to every other job type directly or indirectly by a sequence of workers moving from one job to another. Figure~\ref{fig-network} visualises the major vertices and edges of this graph for our data. The labour market is roughly separated into an upper tier of regular employment and business and a lower tier of casual employment and temporary employment, connected through self-employment acting as a bridge. Within each of these tiers, individual worker trajectories provide evidence for job premia which is tied together by indirect comparisons made possible by workers who have transitions between the lower end of the upper tier and the higher end of the lower tier.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{fig_tuple_network.pdf}
+\caption{The mobility network of job types}\label{fig-network}
+\exnote{Circles: the \val{tuple.main.cells} job types, area proportional to observations, coloured by employment category; (temp.) marks temporary salaried jobs. Lines: pairs of job types between which men move in successive observations, width increasing with the number of distinct men on each link, grey between categories. Each man counts once per link. We show the maximum spanning tree and links with an unusually large share of the counts at either end under a uniform random division across links ($p<10^{-4}$). Force-directed layout, with distances from the centre compressed. The \val{tuple.net.labels} largest job types are labelled.}
+\end{figure}
+
+As is usual in linear models, unbiased estimation requires restrictions on the conditional mean of the error term. Let $\mathbf{J}$ collect the job types held by every man in every wave of the sample, $\mathbf{X}$ the wave and age covariates. We assume
+\begin{equation}\label{eq-exogeneity}
+\mathbb{E}\left[\varepsilon_{it}\mid \mathbf{J},\mathbf{X}\right]=0 \quad \text{for every } i \text{ and } t,
+\end{equation}
+which is the strict exogeneity condition of \citet{kline_saggio_solvsten_2020} and \citet{kline_2024}. The economically important aspect of this is that we assume that the temporary fluctuations in earnings represented by $\varepsilon_{it}$ are not correlated with workers' job history.
+
+Two further normalisations identify the coefficients. First, job changes identify only differences in premia, so we set the premium for own-account retail trade to zero. Second, following \citet{card_cardoso_heining_kline_2018}, we set the slope of the age profile to zero at age 40.
+
+\section{Estimates}\label{sec-estimates}
+
+We estimate the model using weighted least squares. Table~\ref{tbl-fit} summarises the fit. Net of estimation error, the model explains \val{tuple.fitsum.r2} of the variance of log earnings. Worker effects and job premia vary far more than the wave effects or the age profile, so the decomposition that follows turns on them and their covariance.
+
+\begin{table}[tbp]
+\centering\small
+\caption{The estimated model}\label{tbl-fit}
+\input{tables/tuple_fit}
+\exnote{Observation-weighted means and standard deviations of the components of the fitted equation~\eqref{eq-model}, with standard deviations and $R^2$ leave-out corrected (Section~\ref{sec-inequality}). Means depend on the normalisations of Section~\ref{sec-model}. Coefficients: one worker effect per man, the job premia, wave effects and two age terms. Largest leverage: the highest leverage of any observation, which the leave-out correction requires below one.}
+\end{table}
+
+Throughout the paper, standard errors for linear contrasts of job premia are computed analytically and clustered by town, while standard errors for nonlinear variance shares, the second-stage worker-effect regression, and mover diagnostics come from \val{tuple.bootstrap} town-level multiplier bootstrap replications of the full estimation and leave-out procedure. We use exponential weights \citep[see][Example~3.1]{praestgaard_wellner_1993}. As \citet[Section~5.2]{kline_2024} explains, estimation errors in fixed effects can be correlated across observations, affecting standard errors in a second-stage regression. We refit the model in each replication so that this uncertainty carries through to the second stage.
+
+\subsection{Variance decomposition}\label{sec-inequality}
+
+Fitting~\eqref{eq-model} gives us
+\begin{equation}\label{eq-components}
+y_{it} = \hat{\alpha}_{i} + \hat{\lambda}_{t} + \hat{\psi}_{j(it)} + \hat{\beta}_2(a_{it}-40)^2 + \hat{\beta}_3(a_{it}-40)^3 + e_{it},
+\end{equation}
+where $e_{it}$ is the residual.
+
+We denote the estimated worker effect by $W_{i} = \hat{\alpha}_{i}$, the wave effect by $P_{t} = \hat{\lambda}_{t}$, the premium of the job held by $D_{it} = \hat{\psi}_{j(it)}$ and the age profile by $A_{it} = \hat{\beta}_2(a_{it}-40)^2 + \hat{\beta}_3(a_{it}-40)^3$, so that $y_{it} = W_{i} + P_{t} + D_{it} + A_{it} + e_{it}$.
+
+This gives us the following variance decomposition:
+\begin{equation}\label{eq-vardecomp}
+\operatorname{Var}(y_{it}) = \operatorname{Var}(W_{i}) + \operatorname{Var}(D_{it}) + 2\operatorname{Cov}(W_{i}, D_{it}) + \operatorname{Var}(P_{t}) + \operatorname{Var}(A_{it}) + \text{other cov.} + \operatorname{Var}(e_{it}).
+\end{equation}
+
+Computing this decomposition is one of the key objectives of our paper as it shows the relative contribution of worker and job effects to the observed dispersion of earnings.
+
+It is now recognised that AKM variance decompositions suffer from \emph{limited-mobility bias} \citep{kline_saggio_solvsten_2020,bonhomme_holzheu_lamadon_manresa_mogstad_setzler_2023}. Estimation errors in $\hat{\alpha}_{i}$ and $\hat{\psi}_{j}$ enter the plug-in sample variances quadratically. As a result, plug-in estimates systematically overstate $\operatorname{Var}(W_{i})$ and $\operatorname{Var}(D_{it})$ while biasing $\operatorname{Cov}(W_{i}, D_{it})$ downward whenever errors in $\hat{\alpha}_{i}$ and $\hat{\psi}_{j}$ are negatively correlated. To address this, we apply the heteroscedastic leave-one-observation-out estimator of \citet{kline_saggio_solvsten_2020} (KSS) to the variances and covariances of the fitted components in equation~\eqref{eq-vardecomp}. The correction assumes independent errors across observations conditional on the regressors. Clustering standard errors by town does not relax this assumption.
+
+Table~\ref{tbl-variance} gives different views of the estimated variance decomposition. The first column gives the variance decomposition computed from the main estimate and the full data set. The other columns provide multiple checks on this main estimate.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{Variance decomposition of log real monthly earnings}\label{tbl-variance}
+\input{tables/tuple_variance}
+\exnote{Leave-out-corrected percentage shares of log real monthly earnings variance from equation~\eqref{eq-vardecomp} (age profile flat at 40); all nine component rows sum to 100. Adding estimation error removed to the in-sample residual gives the corrected idiosyncratic error share. Column~1: pooled model across all \val{tuple.main.cells} job types. Column~2: coarse benchmark replacing job types with the seven broad categories of Table~\ref{tbl-categories}. Column~3: decomposition of deviations from weighted means within cells of men sharing the same state, education (five levels), caste category (three stated groups plus not stated) and age band (five), using the Column~1 estimates. Columns~4--6: the earnings model re-estimated separately within each schooling tier using the same \val{tuple.graph.vertexworkers}-mover support rule and leave-out correction. Town-clustered bootstrap standard errors (\val{tuple.bootstrap} draws) are in parentheses for Columns~1 and~3--6.}
+\end{table}
+
+The second column guards against the possibility that our decision to define jobs at a fine-grained level makes our results sensitive to reporting or classification errors. It replaces job types with the seven broad employment categories in Table~\ref{tbl-categories}. The third column gives the average variance decomposition within cells defined by workers in the same state, education category, caste category and age band. The next three columns report results from re-estimating the main model for subsamples defined by the education level of the workers.
+
+Looking at the main result in the first column, we find that job premia account for \val{tuple.stat.D.pct0} per cent of the variance, worker effects account for \val{tuple.stat.W.pct0} per cent and sorting, i.e. high-paying jobs going to high-earning workers, accounts for a further \val{tuple.stat.sorting.pct0} per cent.
+
+This decomposition, which is the main result of this paper, shows that persistent heterogeneity among workers accounts for a substantial part of the variation in earnings. Job premia and sorting also make substantial contributions to this variation.
+
+We find that the other columns do not tell a qualitatively different story. Defining jobs by broad categories reduces the share of premia and sorting somewhat and increases the worker share. This could be because the differences between jobs within a broad category get assigned to workers who occupy the different jobs.
+
+In the third column, looking at variations within cells of observationally similar workers expectedly reduces the variance of log earnings and the share of the variance attributed to workers and their sorting. However, the share remains large, indicating that the worker effects are not fully due to observable characteristics of workers or their geographical locations. The job premia share hardly changes.
+
+Segregating the sample by education level gives similar results for the worker effect share. However, the group with less than class 10 education stands out as having lower variance of log earnings and lower sorting. The variance of log earnings is higher for workers educated to classes 10--12 and higher still for those educated beyond class 12. This variance is not evenly spread among workers. Sorting is especially pronounced in the two higher education groups. The workers with greater long-term earning capacity also get the better jobs.
+
+\subsection{The structure of job premia}\label{sec-hierarchy}
+
+In Figure~\ref{fig-hierarchy} we plot the estimated job premia ($\hat{\psi}$) from our model against the cross-sectional differentials in earnings by job type after subtracting state-by-wave effects. Both are measured relative to own-account retail trade. The correlation between the two is \val{tuple.stat.jobs.cor_raw.r2} and the regression slope is \val{tuple.stat.jobs.slope_raw.r2}. In premia, just as in the cross-section, businesspeople and white-collar regular employees are at the top followed by other wage workers and other self-employed workers, with casual wage workers at the bottom.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.96\linewidth]{fig_tuple_hierarchy.pdf}
+\caption{Within-worker job premia against cross-sectional differentials across \val{tuple.main.cells} job types}\label{fig-hierarchy}
+\exnote{Each circle is a retained job type (area proportional to survey weight, coloured by employment category; the six circle colours pool temporary salaried work, whereas the seven white diamonds distinguish white-collar from other temporary jobs), normalised to own-account self-employment in retail trade at $(0,0)$. Horizontal axis: job fixed effect from a weighted regression of log earnings on job and state-by-wave effects. Vertical axis: within-worker job premium from equation~\eqref{eq-model}. Dashed line: 45-degree benchmark (no worker selection); solid line: observation-weighted least-squares fit (slope \val{tuple.stat.jobs.slope_raw.r2}).}
+\end{figure}
+
+Thus, controlling for worker effects largely preserves the broad ordering among jobs. It compresses the range, attributing a part of the variation between jobs to variations among workers holding the jobs.
+
+Table~\ref{tbl-major-jobs} gives the estimated premia for \val{tuple.major_jobs.n} major job types, both for the full sample and for subsamples defined by education level. We make a number of observations from this table. First, premia vary substantially within several broad categories. For example, among regular white-collar workers, professionals in public administration have a premium of \val{tuple.cell.publicadmin.r2} whereas clerical workers in financial services have a premium of \val{tuple.cell.finance_clerical.r2}. Second, when looking at this fine-grained level, raw gaps and premia diverge. For example, white-collar professionals in education and public administration have nearly the same premium even though their cross-sectional gaps are quite different. Third, for most job types in the table the premia estimated in the subsamples match each other and the full-sample premia closely, giving us confidence in the full-sample estimates.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{1.0pt}
+\caption{Raw earnings gaps and job premia (pooled and by schooling tier) across the \val{tuple.major_jobs.n} largest job types}\label{tbl-major-jobs}
+\input{tables/tuple_major_jobs}
+\exnote{The \val{tuple.major_jobs.n} job types with the most observations (accounting for \val{tuple.major_jobs.share} per cent of survey-weighted observations), ordered by pooled within-worker job premium. Share is the survey-weighted percentage of estimation-sample observations. Raw gap is the pooled cross-sectional log earnings differential within state and wave. Pooled and schooling-tier columns report within-worker estimates $\hat{\psi}_j$ with analytic town-clustered standard errors in parentheses; dashes indicate job types below the \val{tuple.graph.vertexworkers}-mover threshold in that tier. All columns are normalised to own-account self-employment in retail trade. Long survey labels are shortened for readability.}
+\end{table}
+
+Our fine job types are constructed by concatenating nature of employment arrangement, occupation and industry. To better understand the pattern of premia we first decompose the variance of premia into two components -- between employment arrangements and within each employment arrangement. We find a between share of \val{tuple.anat.bet_status.pct} per cent and a within share of \val{tuple.anat.within_status.pct} per cent, showing that a coarse classification that looks only at employment arrangement can capture only part of the income hierarchy. The within variation is concentrated mostly in self-employment and regular salaried employment, with little variation within temporary salaried or casual employment. In self-employment the difference is driven mostly by occupation, which separates businessmen and professionals from traders and own-account workers. In regular salaried employment, occupation and industry contribute almost equally in terms of Shapley shares.
+
+\subsection{Distribution of worker effects}
+
+To understand what drives worker effects we regress the worker effect $W_i$ on education, caste, state dummies and a cubic in birth year. The results are given in Table~\ref{tbl-groups}.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{Worker effects by education, caste and state}\label{tbl-groups}
+\input{tables/tuple_groups}
+\exnote{Each of the \val{tuple.main.workers} men enters once with his mean survey weight. The regression includes a cubic in implied birth year. State effects are deviations from the weighted mean across men in all states. We display the \val{tuple.states.shown} states with at least \val{tuple.states.min_towns} towns and include the remaining states and union territories (\val{tuple.states.small}, \val{tuple.states.small.weight} per cent of weight) in the regression. The full $R^2$ uses leave-out corrections for both fitted and total worker-effect variance. Parentheses give standard errors from \val{tuple.bootstrap} town-bootstrap draws, each refitting both stages.}
+\end{table}
+
+For this regression each observation corresponds to one worker and the weight given to this observation is the average of the worker's weight over all waves in which they were observed.
+
+The most significant result is the $R^2$ of \val{tuple.stat.worker.r2.pct0} per cent, which shows that observable characteristics can capture only a fraction of the variation in worker effects and that there is substantial unobserved heterogeneity among workers with the same observable characteristics.
+
+Looking at the part correlated with observables, the worker effect rises with schooling as expected. There is a large variation in the coefficients estimated for different state dummies. The state coefficients could be capturing the difference between different labour markets in terms of productivity of jobs located there or cost of living or other factors which give rise to compensating variation in wages in equilibrium. The variation could also arise if workers with high earning capacity tend to live near one another or in areas with highly productive jobs. Because we cannot track workers who migrate, we cannot distinguish between these two channels.
+
+Relative to workers from intermediate and upper castes, workers from other castes have lower worker effects. Once again, this is consistent with multiple mechanisms, such as discrimination, jobs being allocated through caste networks or differences in human capital not captured by the education variable.
+
+\subsection{Evaluating AKM assumptions}
+
+Under the additive AKM model with exogenous mobility, the mean change in log earnings net of wave and age effects should equal the mean difference in job premia. In particular, moves to higher-premium jobs should be accompanied by earnings gains and moves in the opposite direction by losses. On the other hand, if workers have different comparative advantages across jobs and it is this variation in comparative advantage that drives moves, then different workers may gain from moves in opposite directions \citep{roy_1951}.
+
+Further, under strict exogeneity, pre-move earnings growth net of wave, age and job effects should be the same on average for movers and stayers. We examine the extent to which both these predictions are borne out in the data.
+
+To exclude short-lived transitions, we consider moves in which a worker remains in one job group for two consecutive waves and in another for the following two waves. We group jobs in two ways, first by quartiles of cross-sectional earnings differentials after removing state-by-wave effects and second by broad employment category. Figure~\ref{fig-movers} shows the results of the comparison. In this figure the two temporary salaried categories have been combined.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{fig_tuple_movers.pdf}
+\caption{Earnings gains on moving up and losses on moving down across job-earnings quartiles and broad employment categories}\label{fig-movers}
+\exnote{Four-wave mover windows (two consecutive waves in one tier followed immediately by two in another), comparing mean earnings changes net of wave and age effects against the corresponding changes in fitted job premia, with 95 per cent town-clustered bootstrap intervals. Losses on moving down are plotted as positive values so that upward gains and downward losses share a common scale. Panel~A partitions the \val{tuple.main.cells} job types into observation-weighted quartiles of cross-sectional differentials within state and wave ($Q_1$ lowest to $Q_4$ highest; \val{tuple.chk.windows} windows across all \val{tuple.chk.pairs} pairs). The quartiles have unequal weights because each job type is kept intact. Panel~B shows the \val{tuple.win.pairs} pairs of the six broad employment categories with at least \val{tuple.win.min} windows (higher-paying category named first; dashed line separates the \val{tuple.win.reg_pairs} upper-tier pairs from the \val{tuple.win.inf_pairs} lower-tier pairs).}
+\end{figure}
+
+Looking first at the quartiles in Panel~A, we find that movers' earnings follow the predictions of our additive model closely on average. For every pair of quartiles, earnings rise on average on moving up the hierarchy and fall on moving down. Quantitatively, upward movers on average obtain \val{tuple.chk.up.ratio} per cent of the gain predicted by the model and downward movers experience \val{tuple.chk.down.ratio} per cent of the predicted loss. Average pre-move growth relative to stayers also turns out to be small (\val{tuple.chk.up.pre} log points upward and \val{tuple.chk.down.pre} downward). Joint Wald tests do not reject the model's prediction for the difference between upward and downward earnings changes, symmetry of the prediction errors, or equality of pre-move growth between movers and stayers.
+
+For the broad employment categories in Panel~B, all three tests reject. At the lower end of the earnings hierarchy, average gains on moving up between other self-employment, temporary and casual work match the predictions of the model closely. Losses on moving down are less well predicted. Gains on entry into upper-tier jobs fall short of the predictions on average, possibly due to a tenure effect, though the shortfall for business and professional self-employment is imprecisely estimated. Moves from other regular work to other self-employment show an increase in earnings despite the predicted fall, possibly because of self-selection into self-employment. These results point us to directions for modelling beyond the AKM model.
+
+\section{Robustness checks}\label{sec-robustness}
+
+We check the sensitivity of our results to various modelling choices. We compare in-sample $R^2$ before the leave-out correction, evaluating each fit with the same survey weights.
+\begin{enumerate}
+  \item Allowing a separate wave-by-state effect for each state barely changes the goodness of fit and gives practically the same job premia as our main model.
+  \item Adding a dummy for observations where household business profit is attributed to the individual barely changes the fit, gives premia highly correlated with the original estimates and preserves over \val{tuple.exrob.hhbiz.Sb_So.pct0} per cent of the gap in mean premia between business and professional self-employment and other self-employment. The income source is closely tied to recorded occupation, so this check cannot disentangle reporting and classification effects.
+  \item Replacing weighted estimates by unweighted ones barely changes the fit and yields premia highly correlated with the main estimate.
+  \item Randomly dividing households into two subsets and estimating the model separately for each yields premia estimates highly correlated across the two samples.
+\end{enumerate}
+
+\section{Conclusion}\label{sec-conclusion}
+Returning to the motivating question of the paper, our findings suggest that the observed dispersion of earnings among urban Indian men owes less to the rationing of well-paying jobs than to differences among workers that persist as they move from one job to another. This is not to say that these differences in earnings are either efficient or just. Nor do we claim that they arise solely from differences in productivity. They may also reflect inequalities in circumstances of birth, including place of birth, family resources and access to social networks. Our findings suggest that ensuring a more equitable distribution of earnings requires more than the removal of institutional restrictions. It also requires changes in the structures that govern the accumulation and reproduction of human and social capital.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Acknowledgements}
+I thank Dr. Krishna Ram and Dr. Taposik Banerjee for valuable comments on the paper. AI agents were used for data extraction, coding and review. Responsibility for any errors remains with the author.
+
+\section*{Conflict of interest}
+None declared.
+
+\section*{Data availability}
+The Consumer Pyramids Household Survey (CMIE-CPHS) is a proprietary data product of the Centre for Monitoring Indian Economy. The data were obtained under licence through Dr.\ B.R.\ Ambedkar University Delhi. Researchers may obtain the data under licence from \href{https://consumerpyramidsdx.cmie.com/}{CMIE}. The author cannot redistribute the microdata. The replication code and state-level urban Consumer Price Index series are available at \url{https://github.com/jmoy/wage_premia}.
+
+\ifwber\clearpage\else\singlespacing\small\fi
+\bibliography{references}
+
+\end{document}

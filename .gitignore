@@ -1,0 +1,13 @@
+/build/
+/results/
+/config.mk
+__pycache__/
+draft/*.aux
+draft/*.log
+draft/*.out
+draft/*.bbl
+draft/*.blg
+draft/*.fls
+draft/*.fdb_latexmk
+draft/*.synctex.gz
+*~
